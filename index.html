@@ -64,13 +64,13 @@
         });
         wmsJalan.addTo(map);
 
-        // 5. Layer WMS Titik Kabupaten Sleman
-        var wmsTitik = L.Geoserver.wms("http://localhost:8080/geoserver/pgweb/wms", {
-            layers: "pgweb:titik_sleman",
+        // 5. Layer WMS Titik Pendidikan Kabupaten Sleman
+        var wmsPendidikan = L.Geoserver.wms("http://localhost:8080/geoserver/pgweb/wms", {
+            layers: "pgweb:pendidikansleman",
             transparent: true,
-            attribution: "Titik Kabupaten Sleman",
+            attribution: "Titik Pendidikan Kabupaten Sleman",
         });
-        wmsTitik.addTo(map);
+        wmsPendidikan.addTo(map);
 
         // 6. Kontrol Layer (Layer Control) di pojok kanan atas
         var baseMaps = {
@@ -80,7 +80,7 @@
         var overlayMaps = {
             "Batas Administrasi": wmsAdministrasi,
             "Jaringan Jalan": wmsJalan,
-            "Titik Sleman": wmsTitik
+            "Titik Pendidikan": wmsPendidikan
         };
 
         L.control.layers(baseMaps, overlayMaps, { collapsed: false }).addTo(map);
@@ -96,12 +96,6 @@
             layers: "pgweb:jalan_ln",
         });
         legendJalan.addTo(map);
-
-        // 9. Legenda WMS untuk Titik Sleman
-        var legendTitik = L.Geoserver.legend("http://localhost:8080/geoserver/pgweb/wms", {
-            layers: "pgweb:titik_sleman",
-        });
-        legendTitik.addTo(map);
     </script>
 </body>
 
